@@ -1,0 +1,16 @@
+.git
+.github
+.env
+.env.*
+node_modules
+vendor
+public/build
+public/hot
+storage/logs/*.log
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+tests
+*.canvas
+canvas-tool.py
+CLAUDE.md

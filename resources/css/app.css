@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Variables de color — Opción A: Librería de Sevilla ─── */
+:root {
+  --background:           36 30% 93%;   /* #F5F0E8 crema */
+  --foreground:           20 56% 9%;    /* #1C1410 tinta */
+  --card:                 40 50% 97%;   /* #FDFAF4 */
+  --card-foreground:      20 56% 9%;
+  --primary:              348 47% 33%;  /* #7B2D3E vino */
+  --primary-foreground:   40 50% 97%;
+  --secondary:            36 25% 88%;   /* #EDE8DC cálido */
+  --secondary-foreground: 20 56% 9%;
+  --muted:                36 25% 88%;
+  --muted-foreground:     20 15% 37%;   /* #6B5B4E */
+  --accent:               43 81% 39%;   /* #B8860B dorado */
+  --accent-foreground:    40 50% 97%;
+  --destructive:          0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border:               33 20% 77%;   /* #C8BFB0 */
+  --input:                33 20% 77%;
+  --ring:                 348 47% 33%;
+  --radius:               0.5rem;
+}
+
+.dark {
+  --background:           20 45% 8%;    /* #18120E */
+  --foreground:           36 25% 88%;   /* #EDE8DC */
+  --card:                 20 40% 12%;   /* #211810 */
+  --card-foreground:      36 25% 88%;
+  --primary:              348 50% 55%;
+  --primary-foreground:   0 0% 100%;
+  --secondary:            20 30% 16%;
+  --secondary-foreground: 36 25% 75%;
+  --muted:                20 30% 13%;
+  --muted-foreground:     20 12% 55%;   /* #9C8E82 */
+  --accent:               43 81% 45%;
+  --accent-foreground:    40 50% 97%;
+  --destructive:          0 60% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border:               20 20% 20%;   /* #3A2E26 */
+  --input:                20 20% 20%;
+  --ring:                 348 50% 55%;
+}
+
+/* ── Base ───────────────────────────────────────────────── */
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Figtree', system-ui, sans-serif;
+}
+
+.font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+/* ── Componentes ────────────────────────────────────────── */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-primary-foreground hover:bg-primary/90 active:scale-95 shadow-md shadow-primary/20;
+  }
+  .btn-secondary {
+    @apply btn bg-secondary text-secondary-foreground hover:bg-secondary/80 active:scale-95;
+  }
+  .btn-ghost {
+    @apply btn hover:bg-muted text-muted-foreground hover:text-foreground;
+  }
+  .card {
+    @apply bg-card border border-border rounded-2xl shadow-sm;
+  }
+}
+
+/* ── Animaciones ────────────────────────────────────────── */
+.animate-fade-in  { animation: fadeIn  0.4s ease-out both; }
+.animate-fade-up  { animation: fadeUp  0.5s ease-out both; }
+.animate-scale-in { animation: scaleIn 0.3s ease-out both; }
+
+@keyframes fadeIn  { from { opacity: 0; }                          to { opacity: 1; } }
+@keyframes fadeUp  { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scaleIn { from { opacity: 0; transform: scale(0.95); }  to { opacity: 1; transform: scale(1); } }
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%,60% { transform: translateX(-6px); }
+  40%,80% { transform: translateX(6px); }
+}
+.shake { animation: shake 0.5s ease-in-out; }
+
+/* ── Prose literario ────────────────────────────────────── */
+.prose-literary {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: hsl(var(--foreground));
+}
+.prose-literary p { margin-bottom: 1em; }
+
+/* ── Gradiente de fondo hero ────────────────────────────── */
+.hero-gradient {
+  background: radial-gradient(ellipse 80% 60% at 50% -10%,
+    hsl(var(--primary) / 0.12) 0%,
+    transparent 70%);
+}

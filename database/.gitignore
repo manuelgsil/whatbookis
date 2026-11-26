@@ -1,0 +1,4 @@
+# Allow committed read-mostly SQLite catalog for Render deployment
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal

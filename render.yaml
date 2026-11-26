@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: whatbookis
+    runtime: docker
+    plan: free
+    envVars:
+      - key: APP_NAME
+        value: whatbookis
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_LOCALE
+        value: es
+      - key: DB_CONNECTION
+        value: sqlite
+      - key: DB_DATABASE
+        value: /var/www/html/database/database.sqlite
+      - key: SESSION_DRIVER
+        value: cookie
+      - key: CACHE_STORE
+        value: file
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: APP_KEY
+        sync: false
