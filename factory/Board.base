@@ -1,0 +1,83 @@
+filters:
+  and:
+    - file.inFolder("odd/tasks")
+    - type == "task"
+properties:
+  file.name:
+    displayName: Ficha
+  note.id:
+    displayName: ID
+  note.title:
+    displayName: Título
+  note.status:
+    displayName: Estado
+  note.priority:
+    displayName: Prioridad
+  note.owner:
+    displayName: Responsable
+  note.branch:
+    displayName: Rama
+  note.hotspots:
+    displayName: Hotspots
+  note.area:
+    displayName: Área
+  note.tests_status:
+    displayName: Tests
+  note.verifier:
+    displayName: Verificador
+  note.updated:
+    displayName: Actualizado
+views:
+  - type: table
+    name: Activas por estado
+    filters:
+      and:
+        - status != "done"
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - id
+      - title
+      - priority
+      - owner
+      - area
+      - tests_status
+      - verifier
+      - updated
+    sort:
+      - property: updated
+        direction: DESC
+  - type: cards
+    name: Tarjetas activas
+    filters:
+      and:
+        - status != "done"
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - title
+      - priority
+      - owner
+      - area
+    sort:
+      - property: updated
+        direction: DESC
+  - type: table
+    name: Historial completo
+    order:
+      - file.name
+      - id
+      - title
+      - status
+      - priority
+      - owner
+      - tests_status
+      - verifier
+      - updated
+    sort:
+      - property: updated
+        direction: DESC

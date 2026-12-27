@@ -24,13 +24,8 @@
 /storage/pail
 /storage/app/clasificacion*
 /vendor
-AGENTS.md
-ARQUITECTURA.md
-CLAUDE.md
-ESTADO_SESION.md
-RULES.md
-Project.canvas
-canvas-tool.py
 Homestead.json
 Homestead.yaml
 Thumbs.db
+/.atl
+/docs/archive
