@@ -2,13 +2,13 @@
 type: task
 id: FIX-02
 title: "The century filter finds nothing in production"
-status: ready
+status: in-progress
 priority: critical
 area: game
-owner: unassigned
-branch: ""
+owner: claude-chief
+branch: step-1-visible
 hotspots: [app/Livewire/Juego.php]
-depende_de: ["[[test-01]]"]
+depende_de: []
 tests_status: unknown
 verifier: none
 updated: 2026-12-27
@@ -31,3 +31,4 @@ Objective: playing by period works.
 ## Log
 
 - L1 (2026-12-27) Found in the audit the owner asked for: "lo que quiero es auditar y ver si a lo emjor lo rehacemos en rust o yo que se xk esta muy verderon todo". Reproduced on the live site.
+- L2 (2026-12-27) Moved to step 1: tests can run on a copy of the committed catalogue, so it no longer waits for TEST-01.
