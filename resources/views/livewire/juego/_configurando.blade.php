@@ -98,6 +98,10 @@
     </div>
     @endif
 
+    @error('filtroValor')
+        <p role="alert" class="text-sm text-center text-destructive">{{ $message }}</p>
+    @enderror
+
     {{-- Botón jugar --}}
     @php
         $listo = $filtroTipo === 'libre' || ($filtroTipo !== 'libre' && $filtroValor);

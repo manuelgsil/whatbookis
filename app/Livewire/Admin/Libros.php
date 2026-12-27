@@ -49,8 +49,15 @@ class Libros extends Component
         $this->resetPage();
     }
 
+    // sortBy() can be called from the browser with any text.
+    private const SORTABLE_COLUMNS = ['titulo', 'fuente', 'anio_publicacion'];
+
     public function sortBy(string $column): void
     {
+        if (! in_array($column, self::SORTABLE_COLUMNS, true)) {
+            return;
+        }
+
         if ($this->sortBy === $column) {
             $this->sortDir = $this->sortDir === 'asc' ? 'desc' : 'asc';
         } else {
@@ -141,8 +148,10 @@ class Libros extends Component
     {
         $query = Libro::with(['autor', 'movimientoLiterario'])
             ->when($this->search, function ($q) {
-                $q->where('titulo', 'like', '%' . $this->search . '%')
-                  ->orWhere('titulo_es', 'like', '%' . $this->search . '%');
+                // Grouped, so that the "or" does not cancel the other filters.
+                $q->where(fn ($sub) => $sub
+                    ->where('titulo', 'like', '%' . $this->search . '%')
+                    ->orWhere('titulo_es', 'like', '%' . $this->search . '%'));
             })
             ->when($this->filtroFuente !== 'all', function ($q) {
                 $q->where('fuente', $this->filtroFuente);
