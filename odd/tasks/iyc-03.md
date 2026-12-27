@@ -21,6 +21,7 @@ Objective: the site looks right in Google and when shared.
 
 - S1. Every public page has its title and description. The production home page title starts with "Laravel".
 - S2. `og:image`, sitemap and robots.
+- S3. The landing page writes "1,277"; in Spanish it is "1.277".
 
 ## Verification
 

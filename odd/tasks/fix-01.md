@@ -2,15 +2,15 @@
 type: task
 id: FIX-01
 title: "Recover the lost fixes of August and September"
-status: in-progress
+status: done
 priority: critical
 area: platform
 owner: claude-chief
-branch: step-1-visible
+branch: ""
 hotspots: [resources/views/components/layouts/app.blade.php]
 depende_de: []
-tests_status: unknown
-verifier: none
+tests_status: pass
+verifier: pass
 updated: 2026-12-27
 ---
 # FIX-01: Recover the lost fixes of August and September
@@ -33,3 +33,4 @@ Objective: bring back work that was finished and checked but never committed, an
 ## Log
 
 - L1 (2026-12-27) Found by the coordinator. Source: `docs/archive/september-2026/uncommitted.patch` (local only), taken from the recycled folder `_archivo/whatbookis-2026-08`. Apply by hand: the patch base is another commit.
+- L2 (2026-12-27) Merged in bba4270. The verifier found that the browser could set the admin sort directly: fixed with a test. Not released: it needs a push.

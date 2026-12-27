@@ -2,15 +2,15 @@
 type: task
 id: FIX-02
 title: "The century filter finds nothing in production"
-status: in-progress
+status: done
 priority: critical
 area: game
 owner: claude-chief
-branch: step-1-visible
+branch: ""
 hotspots: [app/Livewire/Juego.php]
 depende_de: []
-tests_status: unknown
-verifier: none
+tests_status: pass
+verifier: pass
 updated: 2026-12-27
 ---
 # FIX-02: The century filter finds nothing in production
@@ -32,3 +32,4 @@ Objective: playing by period works.
 
 - L1 (2026-12-27) Found in the audit the owner asked for: "lo que quiero es auditar y ver si a lo emjor lo rehacemos en rust o yo que se xk esta muy verderon todo". Reproduced on the live site.
 - L2 (2026-12-27) Moved to step 1: tests can run on a copy of the committed catalogue, so it no longer waits for TEST-01.
+- L3 (2026-12-27) Merged in bba4270. The verifier found that the empty-selection message never cleared: fixed with a test. Not released: it needs a push.

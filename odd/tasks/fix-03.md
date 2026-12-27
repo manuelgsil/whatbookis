@@ -2,15 +2,15 @@
 type: task
 id: FIX-03
 title: "Broken covers in the catalogue"
-status: in-progress
+status: done
 priority: high
 area: catalogue
 owner: claude-chief
-branch: step-1-visible
+branch: ""
 hotspots: []
 depende_de: []
-tests_status: unknown
-verifier: none
+tests_status: pass
+verifier: pass
 updated: 2026-12-27
 ---
 # FIX-03: Broken covers in the catalogue
@@ -30,3 +30,4 @@ Objective: no empty boxes in the catalogue.
 ## Log
 
 - L1 (2026-12-27) Found in the audit the owner asked for: "lo que quiero es auditar y ver si a lo emjor lo rehacemos en rust o yo que se xk esta muy verderon todo".
+- L2 (2026-12-27) Merged in bba4270. Standard Ebooks blocks its images on other sites, so its 189 missing covers are now stored here. Sampled Gutenberg covers load (30 of 30 in a browser). Not released: it needs a push.
