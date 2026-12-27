@@ -4,7 +4,7 @@ What is true for every task. Task status lives only in `odd/tasks/`.
 
 ## Product
 
-An educational web game for Spanish secondary students: read the first paragraph of a book and guess its title. Around it, a catalogue and pages for books, authors and literary movements.
+An educational web game for teachers and their students in Spain, from 3rd year of ESO to Bachillerato (ages 14 to 18; owner's decision, 2026-12-27): read the first paragraph of a book and guess its title. Around it, a catalogue and pages for books, authors and literary movements.
 
 - Game rules: 10 lives, 5 correct answers win, 3 hints per book, fuzzy title matching.
 - The interface is in Spanish. Code identifiers follow the existing Spanish domain names (`Libro`, `Autor`, `esCorrecta`).

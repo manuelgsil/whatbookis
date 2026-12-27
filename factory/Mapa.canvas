@@ -133,12 +133,12 @@
     {
       "id": "dec-0",
       "type": "text",
-      "text": "### ¿Para qué edad?\nPropuesta: 3.º-4.º de ESO y Bachillerato.\n\n**Afecta a los pasos 2 y 3** ",
+      "text": "### Decidido: la edad\n3.º-4.º de ESO y Bachillerato (27-12-2026).",
       "x": 1220,
       "y": 30,
       "width": 400,
       "height": 210,
-      "color": "6"
+      "color": "4"
     },
     {
       "id": "dec-1",

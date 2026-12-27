@@ -2,11 +2,11 @@
 type: task
 id: FIX-03
 title: "Broken covers in the catalogue"
-status: ready
+status: in-progress
 priority: high
 area: catalogue
-owner: unassigned
-branch: ""
+owner: claude-chief
+branch: step-1-visible
 hotspots: []
 depende_de: []
 tests_status: unknown

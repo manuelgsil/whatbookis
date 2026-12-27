@@ -2,11 +2,11 @@
 type: task
 id: FIX-01
 title: "Recover the lost fixes of August and September"
-status: ready
+status: in-progress
 priority: critical
 area: platform
-owner: unassigned
-branch: ""
+owner: claude-chief
+branch: step-1-visible
 hotspots: [resources/views/components/layouts/app.blade.php]
 depende_de: []
 tests_status: unknown
