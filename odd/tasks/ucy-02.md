@@ -20,7 +20,7 @@ Objective: show data that all 34 movements already have.
 ## Specs
 
 - S1. `MovimientoLiterario` declares both JSON columns as arrays, and `ExpandMovimientos` stops encoding them by hand.
-- S2. The page shows `obras_clave` and `autores_clave`.
+- S2. The page shows `obras_clave` and `autores_clave`, but only after someone reviews them: the AI listed "Cien años de soledad" under Ilustración.
 
 ## Verification
 
