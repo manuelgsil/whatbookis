@@ -70,6 +70,20 @@ for (const name of names) {
   }
 }
 
+// The map links to cards; a renamed or deleted card must not leave a dead link.
+const map = path.join(root, 'factory/Mapa.canvas');
+if (fs.existsSync(map)) {
+  const text = fs.readFileSync(map, 'utf8');
+  try {
+    JSON.parse(text);
+  } catch (error) {
+    errors.push(`factory/Mapa.canvas: invalid JSON, ${error.message}`);
+  }
+  for (const [, target] of text.matchAll(/\[\[([^\]|]+)/g)) {
+    if (!fs.existsSync(path.join(root, `${target}.md`))) errors.push(`factory/Mapa.canvas: ${target} does not exist`);
+  }
+}
+
 const handoff = path.join(root, HANDOFF);
 if (!fs.existsSync(handoff)) {
   errors.push(`${HANDOFF}: missing`);

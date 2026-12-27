@@ -1,0 +1,230 @@
+{
+  "nodes": [
+    {
+      "id": "g-hoy",
+      "type": "group",
+      "label": "HOY: qué falla",
+      "x": 0,
+      "y": 0,
+      "width": 440,
+      "height": 1230,
+      "color": "1"
+    },
+    {
+      "id": "hoy-0",
+      "type": "text",
+      "text": "### No sirve para dar clase\nNo se elige el nivel, no hay grupo y no se ve qué falló.\n\n[[odd/tasks/f2u-03|F2U-03]] · [[odd/tasks/f2u-04|F2U-04]] · [[odd/tasks/game-01|GAME-01]]",
+      "x": 20,
+      "y": 30,
+      "width": 400,
+      "height": 170,
+      "color": "1"
+    },
+    {
+      "id": "hoy-1",
+      "type": "text",
+      "text": "### Pregunta casi imposible\nPide escribir el título de un libro que el alumno no leyó.\n\n[[odd/tasks/game-02|GAME-02]]",
+      "x": 20,
+      "y": 230,
+      "width": 400,
+      "height": 170,
+      "color": "1"
+    },
+    {
+      "id": "hoy-2",
+      "type": "text",
+      "text": "### Cosas rotas a la vista\n\"Por época\" da 0 libros, la portada sale sin estilos y faltan portadas.\n\n[[odd/tasks/fix-01|FIX-01]] · [[odd/tasks/fix-02|FIX-02]] · [[odd/tasks/fix-03|FIX-03]]",
+      "x": 20,
+      "y": 430,
+      "width": 400,
+      "height": 170,
+      "color": "1"
+    },
+    {
+      "id": "hoy-3",
+      "type": "text",
+      "text": "### Base de datos mal planteada\nSin claves foráneas, autores repetidos y movimientos que se contradicen.\n\n[[odd/tasks/db-01|DB-01]]",
+      "x": 20,
+      "y": 630,
+      "width": 400,
+      "height": 170,
+      "color": "1"
+    },
+    {
+      "id": "hoy-4",
+      "type": "text",
+      "text": "### Sin red de seguridad\nFallan 25 de 26 tests y las pistas se pueden leer sin desbloquearlas.\n\n[[odd/tasks/test-01|TEST-01]] · [[odd/tasks/uj-04|UJ-04]]",
+      "x": 20,
+      "y": 830,
+      "width": 400,
+      "height": 170,
+      "color": "1"
+    },
+    {
+      "id": "hoy-5",
+      "type": "text",
+      "text": "### Datos de IA sin revisar\n\"Cien años de soledad\" figura en la Ilustración.\n\n[[odd/tasks/ucy-02|UCY-02]]",
+      "x": 20,
+      "y": 1030,
+      "width": 400,
+      "height": 170,
+      "color": "1"
+    },
+    {
+      "id": "g-paso",
+      "type": "group",
+      "label": "EL CAMINO: en este orden",
+      "x": 600,
+      "y": 0,
+      "width": 440,
+      "height": 1230,
+      "color": "5"
+    },
+    {
+      "id": "paso-0",
+      "type": "text",
+      "text": "### 1. Arreglar lo visible\nLa web deja de parecer rota.\n\n[[odd/tasks/fix-01|FIX-01]] · [[odd/tasks/fix-03|FIX-03]]",
+      "x": 620,
+      "y": 60,
+      "width": 400,
+      "height": 200,
+      "color": "5"
+    },
+    {
+      "id": "paso-1",
+      "type": "text",
+      "text": "### 2. Base nueva\nUna obra, sus textos y sus autores, con reglas y tests.\n\n[[odd/tasks/db-01|DB-01]] · [[odd/tasks/test-01|TEST-01]] · [[odd/tasks/fix-02|FIX-02]] · [[odd/tasks/sec-01|SEC-01]]",
+      "x": 620,
+      "y": 360,
+      "width": 400,
+      "height": 200,
+      "color": "5"
+    },
+    {
+      "id": "paso-2",
+      "type": "text",
+      "text": "### 3. Un juego que enseña\nCuatro opciones, libros conocidos y una explicación en cada ronda.\n\n[[odd/tasks/game-02|GAME-02]] · [[odd/tasks/game-01|GAME-01]] · [[odd/tasks/iyc-05|IYC-05]] · [[odd/tasks/uj-04|UJ-04]]",
+      "x": 620,
+      "y": 660,
+      "width": 400,
+      "height": 200,
+      "color": "5"
+    },
+    {
+      "id": "paso-3",
+      "type": "text",
+      "text": "### 4. Modo clase\nCódigo, apodos y resumen para el profesor.\n\n[[odd/tasks/f2u-03|F2U-03]] · [[odd/tasks/f2u-04|F2U-04]]",
+      "x": 620,
+      "y": 960,
+      "width": 400,
+      "height": 200,
+      "color": "5"
+    },
+    {
+      "id": "g-dec",
+      "type": "group",
+      "label": "NECESITO QUE DECIDAS",
+      "x": 1200,
+      "y": 0,
+      "width": 440,
+      "height": 760,
+      "color": "6"
+    },
+    {
+      "id": "dec-0",
+      "type": "text",
+      "text": "### ¿Para qué edad?\nPropuesta: 3.º-4.º de ESO y Bachillerato.\n\n**Afecta a los pasos 2 y 3** ",
+      "x": 1220,
+      "y": 30,
+      "width": 400,
+      "height": 210,
+      "color": "6"
+    },
+    {
+      "id": "dec-1",
+      "type": "text",
+      "text": "### ¿Apruebas el modelo de datos?\nEstá en docs/MODELO_DATOS.md.\n\n**Frena el paso 2** [[odd/tasks/db-01|DB-01]]\n\n[[docs/MODELO_DATOS|Ver el modelo]]",
+      "x": 1220,
+      "y": 270,
+      "width": 400,
+      "height": 210,
+      "color": "6"
+    },
+    {
+      "id": "dec-2",
+      "type": "text",
+      "text": "### ¿Dónde se guardan los datos?\nHoy se pierden en cada reinicio.\n\n**Frena el paso 4** [[odd/tasks/dep-01|DEP-01]]",
+      "x": 1220,
+      "y": 510,
+      "width": 400,
+      "height": 210,
+      "color": "6"
+    },
+    {
+      "id": "meta",
+      "type": "text",
+      "text": "## A dónde vamos\nUn profesor elige una lista, proyecta un código y sus alumnos juegan sin cuenta. Al terminar sabe qué repasar.",
+      "x": 1200,
+      "y": 930,
+      "width": 440,
+      "height": 260,
+      "color": "4"
+    }
+  ],
+  "edges": [
+    {
+      "id": "g-hoy--g-paso",
+      "fromNode": "g-hoy",
+      "fromSide": "right",
+      "toNode": "g-paso",
+      "toSide": "left"
+    },
+    {
+      "id": "paso-0--paso-1",
+      "fromNode": "paso-0",
+      "fromSide": "bottom",
+      "toNode": "paso-1",
+      "toSide": "top"
+    },
+    {
+      "id": "paso-1--paso-2",
+      "fromNode": "paso-1",
+      "fromSide": "bottom",
+      "toNode": "paso-2",
+      "toSide": "top"
+    },
+    {
+      "id": "paso-2--paso-3",
+      "fromNode": "paso-2",
+      "fromSide": "bottom",
+      "toNode": "paso-3",
+      "toSide": "top"
+    },
+    {
+      "id": "paso-3--meta",
+      "fromNode": "paso-3",
+      "fromSide": "right",
+      "toNode": "meta",
+      "toSide": "left",
+      "color": "4"
+    },
+    {
+      "id": "dec-1--paso-1",
+      "fromNode": "dec-1",
+      "fromSide": "left",
+      "toNode": "paso-1",
+      "toSide": "right",
+      "label": "frena",
+      "color": "6"
+    },
+    {
+      "id": "dec-2--paso-3",
+      "fromNode": "dec-2",
+      "fromSide": "left",
+      "toNode": "paso-3",
+      "toSide": "right",
+      "label": "frena",
+      "color": "6"
+    }
+  ]
+}

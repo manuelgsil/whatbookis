@@ -12,6 +12,7 @@ Rules for any AI agent in this repository, alone or in parallel with others. Sam
 
 - **Status of every task**: the properties of its card in `odd/tasks/`, one card per task. Nowhere else.
 - **Decisions, root causes, gotchas**: Engram, project `whatbookis`. Search before starting, save before finishing.
+- **The direction**: `factory/Mapa.canvas`, the owner's one-page view of problems, steps and pending decisions. Update it when a step closes or the plan changes.
 - **What is true for every task**: `docs/AI_HANDOFF.md`.
 
 Chats are not shared. A decision that is not in a card, the handoff or a commit does not exist.
