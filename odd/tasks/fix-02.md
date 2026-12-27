@@ -1,0 +1,33 @@
+---
+type: task
+id: FIX-02
+title: "The century filter finds nothing in production"
+status: ready
+priority: critical
+area: game
+owner: unassigned
+branch: ""
+hotspots: [app/Livewire/Juego.php]
+depende_de: ["[[test-01]]"]
+tests_status: unknown
+verifier: none
+updated: 2026-12-27
+---
+# FIX-02: The century filter finds nothing in production
+
+Objective: playing by period works.
+
+## Specs
+
+- S1. `Juego` and `Catalogo` compare `FLOOR(anio_publicacion/100)+1` with a text value. MySQL converts it; SQLite does not, so production returns 0 books. With a number, century XIX returns 447.
+- S2. In the game, "Por época" starts a match with no book. A match without a book must never start: show a message instead.
+- S3. The query also works where SQLite has no `FLOOR` (PHP on this PC).
+- S4. The year 1900 belongs to century XIX; the current formula says XX.
+
+## Verification
+
+- Checks: tests for both components on SQLite; the filter tried on the site after the release.
+
+## Log
+
+- L1 (2026-12-27) Found in the audit the owner asked for: "lo que quiero es auditar y ver si a lo emjor lo rehacemos en rust o yo que se xk esta muy verderon todo". Reproduced on the live site.
