@@ -4,6 +4,7 @@ namespace App\Livewire\Admin;
 
 use App\Models\Libro;
 use App\Models\MovimientoLiterario;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -15,7 +16,9 @@ class Libros extends Component
     public string $search = '';
     public string $filtroFuente = 'all';
     public string $filtroActivo = 'all';
+    #[Locked]
     public string $sortBy = 'titulo';
+    #[Locked]
     public string $sortDir = 'asc';
 
     // Edit modal state

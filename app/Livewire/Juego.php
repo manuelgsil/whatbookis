@@ -44,6 +44,17 @@ class Juego extends Component
     const MAX_ACIERTOS = 5;
     const SESSION_KEY  = 'juego_libros_vistos';
 
+    public function updatedFiltroTipo(): void
+    {
+        $this->filtroValor = null;
+        $this->resetValidation();
+    }
+
+    public function updatedFiltroValor(): void
+    {
+        $this->resetValidation();
+    }
+
     public function iniciarPartida(): void
     {
         $this->vidas    = 10;

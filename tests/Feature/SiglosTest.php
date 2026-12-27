@@ -78,4 +78,27 @@ class SiglosTest extends TestCase
             ->call('iniciarPartida')
             ->assertSet('estado', 'jugando');
     }
+
+    public function test_changing_the_mode_clears_the_choice_and_the_message(): void
+    {
+        Livewire::test(Juego::class)
+            ->set('filtroTipo', 'categoria')
+            ->set('filtroValor', 'no_ficcion')
+            ->call('iniciarPartida')
+            ->set('filtroTipo', 'epoca')
+            ->assertSet('filtroValor', null)
+            ->assertDontSee('No hay libros para esta selección');
+    }
+
+    public function test_choosing_again_clears_the_message(): void
+    {
+        Livewire::test(Juego::class)
+            ->set('filtroTipo', 'categoria')
+            ->set('filtroValor', 'no_ficcion')
+            ->call('iniciarPartida')
+            ->set('filtroValor', 'aventura')
+            ->assertDontSee('No hay libros para esta selección')
+            ->call('iniciarPartida')
+            ->assertSet('estado', 'jugando');
+    }
 }

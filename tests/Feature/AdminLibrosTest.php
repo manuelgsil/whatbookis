@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Livewire\Admin\Libros;
 use App\Models\Libro;
+use Livewire\Features\SupportLockedProperties\CannotUpdateLockedPropertyException;
 use Livewire\Livewire;
 use Tests\TestCase;
 use Tests\UsesCatalogue;
@@ -48,5 +49,17 @@ class AdminLibrosTest extends TestCase
             ->assertSet('sortBy', 'anio_publicacion')
             ->call('sortBy', 'anio_publicacion')
             ->assertSet('sortDir', 'desc');
+    }
+
+    public function test_the_browser_cannot_set_the_sort_directly(): void
+    {
+        foreach (['sortBy' => 'motivo_descarte', 'sortDir' => 'x'] as $property => $value) {
+            try {
+                Livewire::test(Libros::class)->set($property, $value);
+                $this->fail("$property accepted a value from the browser");
+            } catch (CannotUpdateLockedPropertyException) {
+                $this->addToAssertionCount(1);
+            }
+        }
     }
 }
