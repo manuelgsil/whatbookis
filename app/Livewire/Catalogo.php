@@ -41,7 +41,7 @@ class Catalogo extends Component
         }
 
         if ($this->filtroSiglo) {
-            $query->whereRaw('FLOOR(anio_publicacion/100)+1 = ?', [$this->filtroSiglo]);
+            $query->delSiglo((int) $this->filtroSiglo);
         }
 
         if ($this->filtroTema) {
@@ -50,12 +50,7 @@ class Catalogo extends Component
 
         $libros      = $query->orderBy('titulo')->paginate(24);
         $movimientos = MovimientoLiterario::orderBy('nombre')->get();
-        $siglos      = Libro::selectRaw('FLOOR(anio_publicacion/100)+1 as siglo')
-            ->whereNotNull('anio_publicacion')
-            ->where('activo', true)
-            ->groupBy('siglo')
-            ->orderBy('siglo')
-            ->pluck('siglo');
+        $siglos      = array_keys(Libro::totalPorSiglo());
         $temas       = Tema::orderBy('nombre')->get();
 
         return view('livewire.catalogo', compact('libros', 'movimientos', 'siglos', 'temas'));

@@ -138,28 +138,23 @@
             <div class="md:grid md:grid-cols-[auto_1fr] md:gap-0">
 
                 {{-- Columna izquierda: portada desktop --}}
-                @if ($libro->portada_url)
-                    <div class="hidden md:flex md:flex-col md:items-center md:p-6 md:border-r md:border-border" style="background: hsl(var(--muted) / 0.3);">
-                        <img src="{{ $libro->portada_url }}" alt="{{ $libro->titulo }}" class="w-40 rounded shadow-lg">
-                        @if ($movimiento)
-                            <div class="mt-4 text-center">
-                                <p class="text-[10px] uppercase tracking-[0.15em] text-muted-foreground font-semibold">Movimiento</p>
-                                <p class="font-serif text-sm font-bold text-foreground mt-0.5">{{ $movimiento->nombre }}</p>
-                                <p class="text-xs text-muted-foreground">{{ $movimiento->periodo }}</p>
-                            </div>
-                        @endif
-                    </div>
-                @endif
+                <div class="hidden md:flex md:flex-col md:items-center md:p-6 md:border-r md:border-border" style="background: hsl(var(--muted) / 0.3);">
+                    <x-portada :libro="$libro" class="w-40 rounded shadow-lg" />
+                    @if ($movimiento)
+                        <div class="mt-4 text-center">
+                            <p class="text-[10px] uppercase tracking-[0.15em] text-muted-foreground font-semibold">Movimiento</p>
+                            <p class="font-serif text-sm font-bold text-foreground mt-0.5">{{ $movimiento->nombre }}</p>
+                            <p class="text-xs text-muted-foreground">{{ $movimiento->periodo }}</p>
+                        </div>
+                    @endif
+                </div>
 
                 {{-- Contenido --}}
                 <div class="divide-y divide-border">
 
                     {{-- Portada + título --}}
                     <div class="flex gap-4 p-4 md:p-5">
-                        @if ($libro->portada_url)
-                            <img src="{{ $libro->portada_url }}" alt="{{ $libro->titulo }}"
-                                 class="w-16 h-24 object-cover rounded shadow-md flex-shrink-0 md:hidden">
-                        @endif
+                        <x-portada :libro="$libro" class="w-16 self-start rounded shadow-md flex-shrink-0 md:hidden" />
                         <div class="flex-1 min-w-0">
                             <h3 class="font-serif font-bold text-foreground text-xl md:text-2xl leading-snug">{{ $libro->titulo }}</h3>
                             @if ($libro->titulo_es && $libro->titulo_es !== $libro->titulo)
@@ -282,14 +277,7 @@
                 <div class="grid grid-cols-4 gap-2">
                     @foreach ($otrosLibros as $otro)
                         <div class="group text-center">
-                            @if ($otro->portada_url)
-                                <img src="{{ $otro->portada_url }}" alt="{{ $otro->titulo }}"
-                                     class="w-full aspect-[2/3] object-cover rounded shadow-sm group-hover:shadow-md transition-shadow">
-                            @else
-                                <div class="w-full aspect-[2/3] bg-muted rounded flex items-center justify-center">
-                                    <span class="font-serif text-2xl text-muted-foreground/20">&sect;</span>
-                                </div>
-                            @endif
+                            <x-portada :libro="$otro" class="w-full rounded shadow-sm group-hover:shadow-md transition-shadow" />
                             <p class="text-[10px] text-muted-foreground mt-1 line-clamp-2 leading-snug">{{ $otro->titulo }}</p>
                         </div>
                     @endforeach

@@ -12,6 +12,9 @@ class LibroShow extends Component
 
     public function mount(Libro $libro): void
     {
+        // A discarded book is not listed anywhere, so its address must not work either.
+        abort_unless($libro->activo, 404);
+
         $this->libro = $libro->load(['autor.movimientoLiterario', 'movimientoLiterario', 'temas', 'pistas']);
     }
 

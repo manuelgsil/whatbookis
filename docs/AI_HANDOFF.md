@@ -61,10 +61,13 @@ export PATH="/c/laragon/bin/php/php-8.3.30-Win32-vs16-x64:$PATH"
 
 A worktree needs its own `vendor/`, `node_modules/` and `.env`.
 
+Tests that need books use the `Tests\UsesCatalogue` trait: it runs them on a throwaway copy of the committed catalogue.
+
 ## Rules
 
 - No migration, import or enrichment command runs against the real database without the owner's OK. Work on a copy.
 - Look for an existing Artisan command before writing a new one.
+- Show covers with `<x-portada :libro="$libro" />`. Standard Ebooks blocks its images on other sites, so its covers are served from `storage/app/public/covers/<id>.jpg`.
 - `env()` only inside `config/`. Never read, print or commit `.env` files.
 - Colours and type: cream, wine and gold; Cormorant Garamond and Figtree. Dark mode uses the `.dark` class, never `prefers-color-scheme`. No emojis in the interface.
 - Qwen through Ollama needs `/no_think` and a timeout of 120 s or more. Groq works in batches of 15 to 20 books.

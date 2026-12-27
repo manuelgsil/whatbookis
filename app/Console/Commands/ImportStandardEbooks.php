@@ -246,9 +246,8 @@ class ImportStandardEbooks extends Command
             );
         }
 
-        // repo: a-a-milne_winnie-the-pooh → ebooks/a-a-milne/winnie-the-pooh/downloads/cover.jpg
-        [$autorSlug, $tituloSlug] = explode('_', $repoName, 2);
-        $portadaUrl = "https://standardebooks.org/ebooks/{$autorSlug}/{$tituloSlug}/downloads/cover.jpg";
+        // repo: author_title or author_title_translator → ebooks/author/title/translator/downloads/cover.jpg
+        $portadaUrl = 'https://standardebooks.org/ebooks/' . str_replace('_', '/', $repoName) . '/downloads/cover.jpg';
 
         $libro = Libro::create([
             'titulo'           => $metadata['titulo'],

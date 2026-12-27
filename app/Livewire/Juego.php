@@ -44,6 +44,17 @@ class Juego extends Component
     const MAX_ACIERTOS = 5;
     const SESSION_KEY  = 'juego_libros_vistos';
 
+    public function updatedFiltroTipo(): void
+    {
+        $this->filtroValor = null;
+        $this->resetValidation();
+    }
+
+    public function updatedFiltroValor(): void
+    {
+        $this->resetValidation();
+    }
+
     public function iniciarPartida(): void
     {
         $this->vidas    = 10;
@@ -64,6 +75,13 @@ class Juego extends Component
             $libro = $this->queryConFiltro()->inRandomOrder()->first();
         }
 
+        if (! $libro) {
+            $this->estado = 'configurando';
+            $this->addError('filtroValor', 'No hay libros para esta selección. Prueba con otra.');
+
+            return;
+        }
+
         $this->libro               = $libro;
         $this->respuesta           = '';
         $this->pistasDesbloqueadas = [false, false, false];
@@ -72,10 +90,8 @@ class Juego extends Component
         $this->pistas              = [];
         $this->estado              = 'jugando';
 
-        if ($libro) {
-            session()->push(self::SESSION_KEY, $libro->id);
-            $this->prepararPistas();
-        }
+        session()->push(self::SESSION_KEY, $libro->id);
+        $this->prepararPistas();
     }
 
     private function queryConFiltro(): Builder
@@ -88,9 +104,7 @@ class Juego extends Component
             'categoria' => $query->whereHas('temas', fn($q) =>
                 $q->where('categoria', $this->filtroValor)
             ),
-            'epoca' => $query->whereRaw(
-                'FLOOR(anio_publicacion/100)+1 = ?', [$this->filtroValor]
-            ),
+            'epoca' => $query->delSiglo((int) $this->filtroValor),
             default => null,
         };
 
@@ -220,13 +234,7 @@ class Juego extends Component
         if ($this->estado === 'configurando') {
             $categorias = \App\Models\Tema::CATEGORIAS;
 
-            $epocas = Libro::selectRaw('FLOOR(anio_publicacion/100)+1 as siglo, count(*) as total')
-                ->whereNotNull('anio_publicacion')
-                ->where('activo', true)
-                ->groupBy('siglo')
-                ->orderBy('siglo')
-                ->pluck('total', 'siglo')
-                ->toArray();
+            $epocas = Libro::totalPorSiglo();
         }
 
         if ($this->estado === 'contexto' && $this->libro?->autor_id) {

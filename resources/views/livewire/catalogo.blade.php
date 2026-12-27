@@ -84,15 +84,7 @@
         <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4" wire:loading.class="opacity-60">
             @foreach ($libros as $libro)
                 <a href="{{ route('libros.show', $libro) }}" class="group">
-                    @if ($libro->portada_url)
-                        <img src="{{ $libro->portada_url }}"
-                             alt="{{ $libro->titulo }}"
-                             class="w-full aspect-[2/3] object-cover rounded-xl shadow-sm group-hover:shadow-lg group-hover:scale-105 transition-all duration-200">
-                    @else
-                        <div class="w-full aspect-[2/3] bg-card border border-border rounded-xl flex items-center justify-center group-hover:border-primary/40 transition-colors">
-                            <span class="text-3xl opacity-20">📖</span>
-                        </div>
-                    @endif
+                    <x-portada :libro="$libro" class="w-full rounded-xl shadow-sm group-hover:shadow-lg group-hover:scale-105 transition-all duration-200" />
                     <div class="mt-2 space-y-0.5">
                         <p class="text-xs font-medium text-foreground line-clamp-2 leading-snug group-hover:text-primary transition-colors">
                             {{ $libro->titulo }}

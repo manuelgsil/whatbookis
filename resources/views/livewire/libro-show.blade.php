@@ -16,15 +16,7 @@
 
         {{-- Portada --}}
         <div class="flex-shrink-0 mx-auto sm:mx-0">
-            @if ($libro->portada_url)
-                <img src="{{ $libro->portada_url }}"
-                     alt="{{ $libro->titulo }}"
-                     class="w-40 sm:w-48 rounded-2xl shadow-xl">
-            @else
-                <div class="w-40 sm:w-48 aspect-[2/3] bg-muted rounded-2xl flex items-center justify-center shadow-xl">
-                    <span class="text-6xl opacity-20">📖</span>
-                </div>
-            @endif
+            <x-portada :libro="$libro" class="w-40 sm:w-48 rounded-2xl shadow-xl" />
         </div>
 
         {{-- Info principal --}}
@@ -151,15 +143,7 @@
             <div class="grid grid-cols-3 sm:grid-cols-6 gap-3">
                 @foreach ($relacionados as $rel)
                     <a href="{{ route('libros.show', $rel) }}" class="group text-center">
-                        @if ($rel->portada_url)
-                            <img src="{{ $rel->portada_url }}"
-                                 alt="{{ $rel->titulo }}"
-                                 class="w-full aspect-[2/3] object-cover rounded-xl shadow-sm group-hover:shadow-md group-hover:scale-105 transition-all duration-200">
-                        @else
-                            <div class="w-full aspect-[2/3] bg-muted rounded-xl flex items-center justify-center">
-                                <span class="text-2xl opacity-20">📖</span>
-                            </div>
-                        @endif
+                        <x-portada :libro="$rel" class="w-full rounded-xl shadow-sm group-hover:shadow-md group-hover:scale-105 transition-all duration-200" />
                         <p class="text-[10px] text-muted-foreground mt-1.5 line-clamp-2 leading-snug group-hover:text-foreground transition-colors">
                             {{ $rel->titulo }}
                         </p>
