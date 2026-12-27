@@ -2,6 +2,17 @@
 
 Borrador del 2026-12-27 para la tarjeta `DB-01`. No está aprobado ni implementado. Las cifras salen del SQLite versionado.
 
+## Para quién es
+
+Un profesor que lo usa en clase para que sus alumnos aprendan literatura. El modelo tiene que permitir este recorrido:
+
+1. Elige una lista preparada o crea la suya, según el nivel del grupo.
+2. Abre una sesión y proyecta un código.
+3. Los alumnos entran con el código y un apodo, sin cuenta ni correo.
+4. Cada ronda muestra un texto y una pregunta que se puede contestar sin haber leído el libro: época, movimiento, autor o título entre cuatro opciones. Escribir el título queda como modo experto.
+5. Después de cada ronda se explica la respuesta: qué pistas del texto la delataban.
+6. El profesor ve qué falló el grupo y qué repasar.
+
 ## Qué falla hoy
 
 | Problema | Evidencia |
@@ -39,6 +50,9 @@ erDiagram
     users ||--o{ listas : crea
     users |o--o{ partidas : juega
     listas |o--o{ partidas : "se juega con"
+    listas ||--o{ sesiones : "se usa en"
+    users ||--o{ sesiones : abre
+    sesiones |o--o{ partidas : agrupa
     partidas ||--|{ rondas : tiene
     obras ||--o{ rondas : "se adivina en"
 
@@ -76,17 +90,27 @@ erDiagram
         int user_id
         string tipo "canon o clase"
         string nombre
+        string nivel
+    }
+    sesiones {
+        int user_id
+        int lista_id
         string codigo
+        datetime caduca
     }
     partidas {
         int user_id
+        int sesion_id
         int lista_id
+        string apodo
         string estado
         int vidas
     }
     rondas {
         int partida_id
         int obra_id
+        string pregunta "epoca, movimiento, autor o titulo"
+        string respuesta
         string resultado
         int pistas_usadas
     }
@@ -102,9 +126,10 @@ erDiagram
 6. **`obras_clave` no se publica** hasta revisarla; después se enlaza con obras reales.
 7. **El siglo se calcula por rango de años** (1801 a 1900), que usa índices y funciona igual en cualquier base.
 8. **Las partidas viven en el servidor.** Esto elimina también las trampas con vidas y aciertos.
-9. **Clases y alumnos quedan fuera** hasta decidir cómo se tratan los datos de menores.
+9. **Los alumnos no tienen cuenta.** Una sesión guarda apodos y caduca. Aun así, un apodo puede identificar a un menor: hay que decidir cuánto tiempo se conserva.
+10. **Los datos que se enseñan se revisan.** Lo que escribió una IA no llega a una clase sin que lo apruebe una persona.
 
-Reglas en la base: claves foráneas siempre activas; `unique` en `(fuente, fuente_id)`, en el `codigo` de lista y en las tablas de relación; índices en `obras.activa`, `anio`, `dificultad` y `movimiento_id`.
+Reglas en la base: claves foráneas siempre activas; `unique` en `(fuente, fuente_id)`, en el `codigo` de sesión y en las tablas de relación; índices en `obras.activa`, `anio`, `dificultad` y `movimiento_id`.
 
 ## Cómo se cambia
 
